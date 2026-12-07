@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>☕ Bizning Koffe — Premium Qahvaxona</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="logo">☕ Bizning Koffe</a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" class="nav-link active" data-i18n="nav_home">Bosh sahifa</a>
+        <a href="#coffees" class="nav-link" data-i18n="nav_coffees">Kofelar</a>
+        <a href="#desserts" class="nav-link" data-i18n="nav_desserts">Desertlar</a>
+        <a href="#about" class="nav-link" data-i18n="nav_about">Biz haqimizda</a>
+        <a href="#contact" class="nav-link" data-i18n="nav_contact">Aloqa</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Language Selector -->
+        <div class="lang-selector">
+          <i class="fa-solid fa-globe"></i>
+          <select id="langSelect" aria-label="Tilni tanlang">
+            <option value="uz" selected>O'zbek</option>
+            <option value="ru">Русский</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Mavzuni o'zgartirish">
+          <i class="fa-solid fa-moon" id="themeIcon"></i>
+        </button>
+
+        <!-- Cart Button -->
+        <button class="icon-btn cart-btn" id="cartOpenBtn" aria-label="Savatcha">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button class="icon-btn mobile-toggle" id="mobileToggle" aria-label="Menyu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO & CAROUSEL SECTION -->
+  <section class="hero-section" id="home">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="hero-badge" data-i18n="hero_badge">100% Tabiiy Arabica Donlari</span>
+        <h1 class="hero-title" data-i18n="hero_title">Har bir qultumda haqiqiy san'at va iliqlik</h1>
+        <p class="hero-subtitle" data-i18n="hero_subtitle">
+          Toshkentning eng shinam qahvaxonasida yangi qovurilgan kofe va qo'l mehnati bilan tayyorlangan nafis desertlardan bahramand bo'ling.
+        </p>
+        <div class="hero-buttons">
+          <a href="#coffees" class="btn btn-primary" data-i18n="hero_btn_menu">Menyuni ko'rish</a>
+          <a href="#offers" class="btn btn-outline" data-i18n="hero_btn_offers">Maxsus takliflar</a>
+        </div>
+      </div>
+
+      <!-- WORKING CAROUSEL -->
+      <div class="carousel-wrapper" id="heroCarousel">
+        <div class="carousel-track" id="carouselTrack">
+          <!-- Slides injected by JS -->
+        </div>
+        <button class="carousel-btn prev" id="carouselPrev" aria-label="Oldingi">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <button class="carousel-btn next" id="carouselNext" aria-label="Keyingi">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+        <div class="carousel-dots" id="carouselDots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECIAL OFFERS SECTION -->
+  <section class="section offers-section" id="offers">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="offers_tag">Foydali takliflar</span>
+        <h2 class="section-title" data-i18n="offers_title">Maxsus Aksiyalar va Kombolar</h2>
+      </div>
+      <div class="offers-grid" id="offersGrid">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SEARCH & FILTER BAR -->
+  <section class="filter-section">
+    <div class="container">
+      <div class="search-filter-box">
+        <div class="search-input-wrap">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="searchInput" data-i18n-placeholder="search_placeholder" placeholder="Kofe yoki desert nomini qidiring...">
+          <button class="clear-search" id="clearSearch" title="Tozalash"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="filter-pills" id="filterPills">
+          <button class="pill active" data-filter="all" data-i18n="filter_all">Barchasi</button>
+          <button class="pill" data-filter="coffee" data-i18n="filter_coffee">Kofelar</button>
+          <button class="pill" data-filter="iced" data-i18n="filter_iced">Muzdek kofelar</button>
+          <button class="pill" data-filter="dessert" data-i18n="filter_dessert">Desertlar</button>
+        </div>
+      </div>
+      <div class="no-results hidden" id="noResults">
+        <i class="fa-solid fa-mug-hot"></i>
+        <h3 data-i18n="no_results_title">Hech narsa topilmadi</h3>
+        <p data-i18n="no_results_desc">Boshqa nom bilan qidirib ko'ring yoki filtrlarni tozalang.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COFFEE MENU SECTION -->
+  <section class="section menu-section" id="coffees">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="coffee_tag">Barista tanlovi</span>
+        <h2 class="section-title" data-i18n="coffee_title">Bizning Kofelar</h2>
+        <p class="section-desc" data-i18n="coffee_desc">Issiq klassikadan tortib, tetiklantiruvchi muzdek ichimliklargacha — 14 xil betakror ta'm.</p>
+      </div>
+      <div class="products-grid" id="coffeeGrid">
+        <!-- 14 Coffee Cards injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- DESSERT MENU SECTION -->
+  <section class="section menu-section alt-bg" id="desserts">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="dessert_tag">Shirin lahzalar</span>
+        <h2 class="section-title" data-i18n="dessert_title">Nafis Desertlar</h2>
+        <p class="section-desc" data-i18n="dessert_desc">Har kuni tongda yangi pishiriladigan 12 xil yevropacha va mualliflik shirinliklari.</p>
+      </div>
+      <div class="products-grid" id="dessertGrid">
+        <!-- 12 Dessert Cards injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT US SECTION -->
+  <section class="section about-section" id="about">
+    <div class="container about-grid">
+      <div class="about-images">
+        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80" alt="Bizning Koffe interyeri" class="about-img-main" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80" alt="Barista kofe tayyorlamoqda" class="about-img-sub" loading="lazy">
+      </div>
+      <div class="about-content">
+        <span class="section-tag" data-i18n="about_tag">Bizning hikoya</span>
+        <h2 class="section-title" data-i18n="about_title">Nima uchun aynan "Bizning Koffe"?</h2>
+        <p data-i18n="about_p1">
+          "Bizning Koffe" — bu shunchaki qahvaxona emas, balki do'stlar uchrashadigan, ijodiy g'oyalar tug'iladigan va kunning shovqinidan dam olinadigan shinam maskan. Biz Efiopiya, Braziliya va Kolumbiyadan keltirilgan eng sara Arabica donlarini o'zimiz qovuramiz.
+        </p>
+        <p data-i18n="about_p2">
+          Har bir finjon professional baristalarimiz tomonidan mehr bilan tayyorlanadi, qandolatchilarimiz esa tabiiy sariyog', Belgiya shokoladi va yangi mevalardan unutilmas desertlar yaratadilar.
+        </p>
+        <div class="about-features">
+          <div class="feature-item">
+            <i class="fa-solid fa-seedling"></i>
+            <div>
+              <h4 data-i18n="feat_1_title">100% Specialty Donlar</h4>
+              <p data-i18n="feat_1_desc">Haftalik yangi qovurish</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <i class="fa-solid fa-cake-candles"></i>
+            <div>
+              <h4 data-i18n="feat_2_title">Yangi Pishiriqlar</h4>
+              <p data-i18n="feat_2_desc">Konservantlarsiz tabiiy tarkib</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <i class="fa-solid fa-wifi"></i>
+            <div>
+              <h4 data-i18n="feat_3_title">Shinam Muhit</h4>
+              <p data-i18n="feat_3_desc">Tezkor Wi-Fi va sokin musiqa</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section class="section contact-section alt-bg" id="contact">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="contact_tag">Bog'lanish</span>
+        <h2 class="section-title" data-i18n="contact_title">Biz Bilan Aloqaga Chiqing</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info-card">
+          <h3 data-i18n="contact_info_heading">Aloqa ma'lumotlari</h3>
+          <p data-i18n="contact_info_sub">Savollaringiz bormi yoki stol band qilmoqchimisiz? Biz har doim xursandmiz!</p>
+          
+          <div class="info-list">
+            <div class="info-row">
+              <i class="fa-solid fa-location-dot"></i>
+              <div>
+                <strong data-i18n="contact_addr_label">Manzil:</strong>
+                <span data-i18n="contact_addr_val">Toshkent sh., Amir Temur shoh ko'chasi, 45-uy</span>
+              </div>
+            </div>
+            <div class="info-row">
+              <i class="fa-solid fa-phone"></i>
+              <div>
+                <strong data-i18n="contact_phone_label">Telefon:</strong>
+                <span>+998 (90) 123-45-67</span>
+              </div>
+            </div>
+            <div class="info-row">
+              <i class="fa-solid fa-clock"></i>
+              <div>
+                <strong data-i18n="contact_hours_label">Ish vaqti:</strong>
+                <span data-i18n="contact_hours_val">Har kuni: 08:00 — 23:00</span>
+              </div>
+            </div>
+            <div class="info-row">
+              <i class="fa-solid fa-envelope"></i>
+              <div>
+                <strong>Email:</strong>
+                <span>info@bizningkoffe.uz</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="social-links">
+            <a href="#contact" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#contact" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+            <a href="#contact" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#contact" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-group">
+            <label for="cName" data-i18n="form_name">Ismingiz</label>
+            <input type="text" id="cName" required data-i18n-placeholder="form_name_ph" placeholder="Ismingizni kiriting">
+            <small class="error-msg" id="errName"></small>
+          </div>
+          <div class="form-group">
+            <label for="cPhone" data-i18n="form_phone">Telefon raqamingiz</label>
+            <input type="tel" id="cPhone" required placeholder="+998 90 123 45 67">
+            <small class="error-msg" id="errPhone"></small>
+          </div>
+          <div class="form-group">
+            <label for="cMessage" data-i18n="form_msg">Xabaringiz</label>
+            <textarea id="cMessage" rows="4" required data-i18n-placeholder="form_msg_ph" placeholder="Xabar yoki izoh yozing..."></textarea>
+            <small class="error-msg" id="errMessage"></small>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" data-i18n="form_submit">Xabar yuborish</button>
+          <div class="form-success hidden" id="formSuccess" data-i18n="form_success">
+            Rahmat! Xabaringiz muvaffaqiyatli yuborildi. Tez orada bog'lanamiz.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="logo">☕ Bizning Koffe</a>
+        <p data-i18n="footer_desc">Har bir finjonda iliqlik, sifat va haqiqiy kofe madaniyati. Biz bilan kuningiz yanada mazali!</p>
+        <div class="social-links">
+          <a href="#home" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#home" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+          <a href="#home" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <h4 data-i18n="footer_nav">Navigatsiya</h4>
+        <a href="#home" data-i18n="nav_home">Bosh sahifa</a>
+        <a href="#coffees" data-i18n="nav_coffees">Kofelar</a>
+        <a href="#desserts" data-i18n="nav_desserts">Desertlar</a>
+        <a href="#about" data-i18n="nav_about">Biz haqimizda</a>
+        <a href="#contact" data-i18n="nav_contact">Aloqa</a>
+      </div>
+
+      <div class="footer-contact">
+        <h4 data-i18n="footer_contact">Bog'lanish</h4>
+        <p><i class="fa-solid fa-location-dot"></i> <span data-i18n="contact_addr_val">Toshkent sh., Amir Temur shoh ko'chasi, 45-uy</span></p>
+        <p><i class="fa-solid fa-phone"></i> +998 (90) 123-45-67</p>
+        <p><i class="fa-solid fa-envelope"></i> info@bizningkoffe.uz</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 ☕ Bizning Koffe. <span data-i18n="footer_rights">Barcha huquqlar himoyalangan.</span></p>
+    </div>
+  </footer>
+
+  <!-- SHOPPING CART SIDEBAR -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-sidebar" id="cartSidebar" aria-label="Savatcha">
+    <div class="cart-header">
+      <h3><i class="fa-solid fa-bag-shopping"></i> <span data-i18n="cart_title">Savatcha</span> (<span id="cartHeaderCount">0</span>)</h3>
+      <button class="icon-btn" id="cartCloseBtn" aria-label="Yopish"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div class="cart-items" id="cartItems">
+      <!-- Cart items injected by JS -->
+    </div>
+
+    <div class="cart-footer" id="cartFooter">
+      <div class="cart-total-row">
+        <span data-i18n="cart_total">Jami summa:</span>
+        <strong id="cartTotalPrice">0 UZS</strong>
+      </div>
+      <button class="btn btn-primary btn-block" id="checkoutBtn" data-i18n="cart_checkout">Buyurtma berish</button>
+      <button class="btn btn-outline btn-block btn-sm" id="clearCartBtn" data-i18n="cart_clear">Savatchani tozalash</button>
+    </div>
+  </aside>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
